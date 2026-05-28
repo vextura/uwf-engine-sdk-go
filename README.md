@@ -9,8 +9,17 @@ Handles authentication, retries, and endpoint resolution automatically.
 
 ## Installation
 
+Both this SDK and its runtime dependency (`vex-sdk-go`) are hosted on private GitHub repositories. Configure Go to fetch them directly from GitHub (bypassing the public module proxy):
+
 ```bash
+go env -w GOPRIVATE=github.com/vextura/*
 go get github.com/vextura/uwf-engine-sdk-go
+```
+
+You will need a GitHub account with read access to the `vextura` org and a [Personal Access Token](https://github.com/settings/tokens) configured in your Git credentials:
+
+```bash
+git config --global url."https://<YOUR_GITHUB_TOKEN>@github.com/".insteadOf "https://github.com/"
 ```
 
 ## Setup
