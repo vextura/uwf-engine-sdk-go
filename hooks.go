@@ -2,10 +2,9 @@
 // Re-run vexctl sdk generate to get hooks.go.scaffold with updated signatures.
 // Merge new signatures manually if needed.
 
-package uwf_engine
+package unified_workflow_go
 
 import "context"
-
 
 
 // ensure context import is used
