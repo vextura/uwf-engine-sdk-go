@@ -196,7 +196,7 @@ func (c *Client) doRegisterWorkflowForTenant(ctx context.Context, req *RegisterW
 	return &out, nil
 }
 
-// ExecuteWorkflow calls POST /executions/{id}.
+// ExecuteWorkflow calls POST /definitions/{id}/execute.
 func (c *Client) ExecuteWorkflow(ctx context.Context, req *ExecuteWorkflowInput) (*ExecutionAck, error) {
 	return c.doExecuteWorkflow(ctx, req)
 	
@@ -207,7 +207,7 @@ func (c *Client) doExecuteWorkflow(ctx context.Context, req *ExecuteWorkflowInpu
 	if err != nil {
 		return nil, err
 	}
-	path := "/executions/{id}"
+	path := "/definitions/{id}/execute"
 	path = strings.ReplaceAll(path, "{id}", req.Id)
 	body, _ := json.Marshal(req)
 	resp, err := c.transport.Do(ctx, "POST", path, token, bytes.NewReader(body))

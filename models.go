@@ -49,6 +49,9 @@ type RegisterWorkflowForTenantInput struct {
 type ExecuteWorkflowInput struct {
 	Id string `json:"id"`
 	InputData *JsonValue `json:"input_data,omitempty"`
+	// TargetRegion routes the run to a specific region's workflow-api
+	// instance (multi-region hardening P5). Omitted / empty = local execute.
+	TargetRegion string `json:"target_region,omitempty"`
 }
 
 // ExecutionAck is a generated type.
@@ -251,13 +254,18 @@ type WorkflowVersionSummaryList []*WorkflowVersionSummary
 
 // ExecutionStepRecord is a generated type.
 type ExecutionStepRecord struct {
-	Id string `json:"id"`
 	Name string `json:"name"`
 	Status *StepState `json:"status"`
-	StartedAt string `json:"started_at,omitempty"`
-	FinishedAt string `json:"finished_at,omitempty"`
+	StepIndex int `json:"step_index,omitempty"`
+	StartTime string `json:"start_time,omitempty"`
+	EndTime string `json:"end_time,omitempty"`
+	DurationMillis int64 `json:"duration_millis,omitempty"`
+	DataTrace *JsonValue `json:"data_trace,omitempty"`
+	ChildSteps *JsonValue `json:"child_steps,omitempty"`
+	IsParallel bool `json:"is_parallel,omitempty"`
+	ErrorMessage string `json:"error_message,omitempty"`
+	// Deprecated: never emitted by the engine. Read DataTrace instead.
 	Output *JsonValue `json:"output,omitempty"`
-	Error string `json:"error,omitempty"`
 }
 
 // ExecutionStepList is a generated list type.
